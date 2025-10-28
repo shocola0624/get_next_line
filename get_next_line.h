@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 15:48:13 by skotera           #+#    #+#             */
-/*   Updated: 2025/10/26 18:12:59 by skotera          ###   ########.fr       */
+/*   Updated: 2025/10/28 09:19:05 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 # include <stdlib.h>
 
 char	*get_next_line(int fd);
+
+char	*ft_joinbuf(char *line, char **buf, ssize_t r);
 
 char	*ft_dup_realloc(char *line, ssize_t len, ssize_t print_len);
 
