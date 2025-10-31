@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 09:40:12 by skotera           #+#    #+#             */
-/*   Updated: 2025/10/31 17:38:41 by skotera          ###   ########.fr       */
+/*   Updated: 2025/10/31 21:06:35 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ char	*get_next_line(int fd)
 	if (!buf)
 		return (NULL);
 	line = ft_storecpy(&store);
-	if (!line || store.s_len)
+	if (!line || store.s_len > 0)
 		return (free(buf), line);
 	line = ft_get_str(fd, &buf, line, &store);
 	return (free(buf), line);
