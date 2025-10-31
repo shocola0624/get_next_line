@@ -6,11 +6,21 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 18:40:07 by skotera           #+#    #+#             */
-/*   Updated: 2025/10/29 15:04:52 by skotera          ###   ########.fr       */
+/*   Updated: 2025/10/31 20:39:35 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+
+static ssize_t	ft_strlen(char *s)
+{
+	ssize_t	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}
 
 ssize_t	ft_printlen(char *buf, ssize_t r)
 {
@@ -43,12 +53,13 @@ static char	*ft_dup_realloc(char *line, ssize_t len, ssize_t print_len)
 
 char	*ft_joinbuf(char *line, char **buf, ssize_t r, t_store *store)
 {
-	ssize_t			i;
-	ssize_t			print_len;
-	static ssize_t	len;
-	char			*new;
+	ssize_t	i;
+	ssize_t	print_len;
+	ssize_t	len;
+	char	*new;
 
 	i = 0;
+	len = ft_strlen(line);
 	print_len = ft_printlen(*buf, r);
 	new = ft_dup_realloc(line, len, print_len);
 	if (!new)
