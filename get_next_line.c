@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 09:40:12 by skotera           #+#    #+#             */
-/*   Updated: 2025/11/08 11:49:47 by skotera          ###   ########.fr       */
+/*   Updated: 2025/11/08 14:42:53 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,14 +25,14 @@ static char	*ft_get_str(int fd, char *line, t_store *store)
 	{
 		r = read(fd, buf, BUFFER_SIZE);
 		if (r == -1)
-			return (free(line), NULL);
+			return (free(buf), free(line), NULL);
 		line = ft_joinbuf(line, buf, r, store);
 		if (!line)
-			return (NULL);
+			return (free(buf), NULL);
 		if (r < BUFFER_SIZE || buf[ft_printlen(buf, r) - 1] == '\n')
 			break ;
 	}
-	return (line);
+	return (free(buf), line);
 }
 
 static char	*ft_storecpy(t_store *store)
@@ -42,10 +42,7 @@ static char	*ft_storecpy(t_store *store)
 	ssize_t	len;
 
 	i = 0;
-	len = 0;
-	while (len < store->s_len)
-		if (store->store[len++] == '\n')
-			break ;
+	len = ft_printlen(store->store, store->s_len);
 	new = (char *)malloc((len + 1) * sizeof(char));
 	if (!new)
 		return (NULL);
@@ -68,11 +65,13 @@ char	*get_next_line(int fd)
 {
 	static t_store	store;
 	char			*line;
+	ssize_t			len;
 
-	if (BUFFER_SIZE <= 0)
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	line = ft_storecpy(&store);
-	if (!line || line[ft_strlen(line) - 1] == '\n')
+	len = ft_strlen(line);
+	if (!line || (len > 0 && line[len - 1] == '\n'))
 		return (line);
 	line = ft_get_str(fd, line, &store);
 	return (line);
