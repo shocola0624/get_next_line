@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 15:48:13 by skotera           #+#    #+#             */
-/*   Updated: 2025/10/31 21:05:22 by skotera          ###   ########.fr       */
+/*   Updated: 2025/11/08 11:17:40 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,6 @@ char	*get_next_line(int fd);
 
 ssize_t	ft_printlen(char *buf, ssize_t r);
 
-char	*ft_joinbuf(char *line, char **buf, ssize_t r, t_store *store);
+char	*ft_joinbuf(char *line, char *buf, ssize_t r, t_store *store);
 
 #endif

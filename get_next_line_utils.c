@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 18:40:07 by skotera           #+#    #+#             */
-/*   Updated: 2025/10/31 20:55:02 by skotera          ###   ########.fr       */
+/*   Updated: 2025/11/08 11:21:39 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static char	*ft_dup_realloc(char *line, ssize_t len, ssize_t print_len)
 	return (new);
 }
 
-char	*ft_joinbuf(char *line, char **buf, ssize_t r, t_store *store)
+char	*ft_joinbuf(char *line, char *buf, ssize_t r, t_store *store)
 {
 	ssize_t	i;
 	ssize_t	print_len;
@@ -60,19 +60,19 @@ char	*ft_joinbuf(char *line, char **buf, ssize_t r, t_store *store)
 
 	i = 0;
 	len = ft_strlen(line);
-	print_len = ft_printlen(*buf, r);
+	print_len = ft_printlen(buf, r);
 	new = ft_dup_realloc(line, len, print_len);
 	if (!new)
 		return (free(line), NULL);
 	while (i < print_len)
 	{
-		new[i + len] = (*buf)[i];
+		new[i + len] = buf[i];
 		i++;
 	}
 	new[i + len] = '\0';
 	while (i < r)
 	{
-		(store)->store[i - print_len] = (*buf)[i];
+		(store)->store[i - print_len] = buf[i];
 		i++;
 	}
 	(store)->s_len = r - print_len;
