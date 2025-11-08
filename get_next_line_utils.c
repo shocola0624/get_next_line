@@ -6,13 +6,13 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 18:40:07 by skotera           #+#    #+#             */
-/*   Updated: 2025/11/08 11:21:39 by skotera          ###   ########.fr       */
+/*   Updated: 2025/11/08 11:49:04 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static ssize_t	ft_strlen(char *s)
+ssize_t	ft_strlen(char *s)
 {
 	ssize_t	i;
 
@@ -76,6 +76,5 @@ char	*ft_joinbuf(char *line, char *buf, ssize_t r, t_store *store)
 		i++;
 	}
 	(store)->s_len = r - print_len;
-	len += print_len;
 	return (free(line), new);
 }

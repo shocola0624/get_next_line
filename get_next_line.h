@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 15:48:13 by skotera           #+#    #+#             */
-/*   Updated: 2025/11/08 11:17:40 by skotera          ###   ########.fr       */
+/*   Updated: 2025/11/08 11:49:28 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ typedef struct s_store
 }	t_store;
 
 char	*get_next_line(int fd);
+
+ssize_t	ft_strlen(char *s);
 
 ssize_t	ft_printlen(char *buf, ssize_t r);
 
