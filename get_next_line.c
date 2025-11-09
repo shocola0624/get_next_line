@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 09:40:12 by skotera           #+#    #+#             */
-/*   Updated: 2025/11/08 14:42:53 by skotera          ###   ########.fr       */
+/*   Updated: 2025/11/09 17:11:51 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,26 @@
 
 static char	*ft_get_str(int fd, char *line, t_store *store)
 {
+	int		first;
 	char	*buf;
 	ssize_t	r;
 
 	r = 1;
+	first = 1;
 	buf = (char *)malloc(BUFFER_SIZE * sizeof(char));
 	if (!buf)
 		return (NULL);
 	while (r > 0)
 	{
 		r = read(fd, buf, BUFFER_SIZE);
-		if (r == -1)
+		if (r == -1 || (first && r == 0))
 			return (free(buf), free(line), NULL);
 		line = ft_joinbuf(line, buf, r, store);
 		if (!line)
 			return (free(buf), NULL);
 		if (r < BUFFER_SIZE || buf[ft_printlen(buf, r) - 1] == '\n')
 			break ;
+		first = 0;
 	}
 	return (free(buf), line);
 }
