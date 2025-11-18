@@ -6,12 +6,16 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 15:48:13 by skotera           #+#    #+#             */
-/*   Updated: 2025/11/08 11:49:28 by skotera          ###   ########.fr       */
+/*   Updated: 2025/11/18 12:15:05 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
+
+#ifndef BUFFER_SIZE
+# define BUFFER_SIZE 1000
+#endif
 
 # include <unistd.h>
 # include <stdlib.h>
