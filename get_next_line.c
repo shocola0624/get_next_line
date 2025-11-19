@@ -6,7 +6,7 @@
 /*   By: skotera <skotera@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 09:40:12 by skotera           #+#    #+#             */
-/*   Updated: 2025/11/09 17:11:51 by skotera          ###   ########.fr       */
+/*   Updated: 2025/11/20 01:06:07 by skotera          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static char	*ft_get_str(int fd, char *line, t_store *store)
 	while (r > 0)
 	{
 		r = read(fd, buf, BUFFER_SIZE);
-		if (r == -1 || (first && r == 0))
+		if (r == -1 || (first && r == 0 && *line == '\0'))
 			return (free(buf), free(line), NULL);
 		line = ft_joinbuf(line, buf, r, store);
 		if (!line)
